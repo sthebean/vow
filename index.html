@@ -11,12 +11,14 @@
 <meta property="og:url" content="https://sthebean.github.io/vow/">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://sthebean.github.io/vow/img/share.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/mark.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/adventor-regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
+<noscript><style>#closeTab, #tryIt { display: none; }</style></noscript>
 </head>
 <body>
-<a class="skip" href="#main">Skip to the page</a>
+<a class="skip" href="#main">Skip to content</a>
 
 <svg class="sprite" aria-hidden="true">
   <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></symbol>
@@ -43,7 +45,7 @@
     <h1>The focus app you can’t ignore.</h1>
     <div class="hero-side">
       <p>Plan your day and lock it in. When you drift, Vow covers every monitor until you go back to work or explain yourself.</p>
-      <a class="btn ink" href="https://github.com/sthebean/vow/releases/download/v0.1.0/Vow-Setup-0.1.0.exe" data-dl><svg class="ic"><use href="#i-down"/></svg>Download for Windows</a>
+      <a class="btn ink" href="https://github.com/sthebean/vow/releases/download/v0.1.0/Vow-Setup-0.1.0.exe" data-dl id="heroGet"><svg class="ic"><use href="#i-down"/></svg>Download for Windows</a>
       <p class="fine">Free early version, 133 MB. Windows 10 or 11.</p>
     </div>
   </div>
@@ -79,7 +81,7 @@
           <div class="win-bar"><i></i><i></i><i></i><span>Essay: part 2</span></div>
           <h3>How the airlift changed the Cold War</h3>
           <p>In June 1948 every road and railway into West Berlin was closed. Two million people had about a month of food left.</p>
-          <p>The answer was to fly it in. At the busiest point a plane landed every minute, day and night, through the winter.</p>
+          <p>The answer was to fly it in. Planes landed day and night, all through the winter. At the busiest point, one landed about every minute.</p>
           <p class="typing">What mattered most was not the coal itself, but</p>
         </div>
         <div class="cover">
@@ -103,12 +105,12 @@
     <h2 id="h-plan">Decide the day while your head is clear.</h2>
     <div class="say">
       <p>Add your tasks and breaks, with minutes for each. Give every task the apps and sites it needs. Then press <b>Make the vow</b>.</p>
-      <p>From there, the plan is the boss. The you of three in the afternoon can’t rewrite it.</p>
+      <p>From there, the plan is the boss. The you of ten o’clock can’t rewrite it.</p>
     </div>
   </div>
   <figure class="shot wide">
     <picture><source media="(max-width: 720px)" srcset="img/planner-phone.webp" width="1060" height="780">
-    <img src="img/planner.webp" srcset="img/planner-sm.webp 1180w, img/planner.webp 2360w" sizes="(max-width: 900px) 160vw, 1180px" width="2360" height="1720" alt="Vow’s planner with a sample day: Study for Physics for 60 minutes, then a break, with the total time and the focus to break ratio along the bottom."></picture>
+    <img src="img/planner.webp" srcset="img/planner-sm.webp 1180w, img/planner.webp 2360w" sizes="(max-width: 900px) 160vw, 1180px" width="2360" height="1720" alt="Vow’s planner with a sample day: Study for Physics for 60 minutes, then a break, and more below. On larger screens you can also see the total time, the focus to break ratio and the Make the vow button along the bottom."></picture>
   </figure>
 </section>
 
@@ -150,7 +152,7 @@
         <tr><td>Comp sci algorithm</td><td>GitHub</td><td><span class="tag open"><svg class="ic"><use href="#i-check"/></svg>Stays open</span></td></tr>
         <tr><td>Study for Physics</td><td>GitHub</td><td><span class="tag">Asks why</span></td></tr>
         <tr><td>Any task</td><td>Google Docs, a calculator, ChatGPT</td><td><span class="tag open"><svg class="ic"><use href="#i-check"/></svg>Stays open</span></td></tr>
-        <tr><td>Any task</td><td>YouTube, TikTok, Discord, games</td><td><span class="tag">Always asks why</span></td></tr>
+        <tr><td>Any task</td><td>YouTube, TikTok, Discord, games</td><td><span class="tag">Asks why</span></td></tr>
       </tbody>
     </table>
   </div>
@@ -166,18 +168,18 @@
   </div>
 </section>
 
-<section class="slab review" id="review" data-block="Look back" data-time="3:00 PM" aria-labelledby="h-review">
+<section class="slab review" id="review" data-block="Look back" data-time="11:25 AM" aria-labelledby="h-review">
   <div class="block">
-    <p class="when"><b>3:00 PM</b>Plan done</p>
+    <p class="when"><b>11:25 AM</b>Plan done</p>
     <h2 id="h-review">See where the hours really went.</h2>
     <div class="say">
       <p>Put tasks under a project, like an essay or a final, and Vow keeps its record: time focused each day, how often you were blocked, and whether your estimates hold up.</p>
-      <p>Give it a due date and it tells you how much you need to do each day to make it.</p>
+      <p>Give it a due date and the hours you think it’ll take, and it tells you how much to do each day.</p>
     </div>
   </div>
   <figure class="shot wide">
     <picture><source media="(max-width: 720px)" srcset="img/project-phone.webp" width="1180" height="730">
-    <img src="img/project.webp" srcset="img/project-sm.webp 1180w, img/project.webp 2360w" sizes="(max-width: 900px) 160vw, 1180px" width="2360" height="1720" loading="lazy" alt="A sample project in Vow, History essay: 9 hours 34 minutes focused of 14 planned, its record, and a bar for each of the last 14 days."></picture>
+    <img src="img/project.webp" srcset="img/project-sm.webp 1180w, img/project.webp 2360w" sizes="(max-width: 900px) 160vw, 1180px" width="2360" height="1720" loading="lazy" alt="A sample project in Vow, History essay: 9 hours 34 minutes focused of 14 planned, with the time you need each day to finish by the due date. On larger screens you can also see its record and a chart of the last 14 days."></picture>
   </figure>
 </section>
 
@@ -187,7 +189,7 @@
     <div>
       <h3>You can</h3>
       <ul class="can">
-        <li><svg class="ic"><use href="#i-check"/></svg>Add time to a task</li>
+        <li><svg class="ic"><use href="#i-check"/></svg>Add time to the task you’re on</li>
         <li><svg class="ic"><use href="#i-check"/></svg>Change the order of what’s next</li>
         <li><svg class="ic"><use href="#i-check"/></svg>Add more to the end of the day</li>
         <li><svg class="ic"><use href="#i-check"/></svg>Take out a break</li>
@@ -205,7 +207,7 @@
     </div>
     <div class="exit">
       <h3>The emergency exit</h3>
-      <p>Real life happens. Type a short passage exactly, wait two minutes, and everything unlocks. The day goes into your history as <b>broken</b>.</p>
+      <p>Real life happens. Type a short passage exactly, wait two minutes, then confirm, and everything unlocks. The day goes into your history as <b>broken</b>.</p>
     </div>
   </div>
 </section>
@@ -215,7 +217,7 @@
   <div class="qs">
     <details>
       <summary>Windows warned me about the file. Is that normal?<svg class="ic"><use href="#i-plus"/></svg></summary>
-      <p>Yes. Vow is new and doesn’t have a paid signing certificate, so Windows says it doesn’t recognise it. Press <b>More info</b>, then <b>Run anyway</b>. If your PC has Smart App Control turned on, Windows blocks unsigned apps completely and Vow won’t install.</p>
+      <p>Yes. Vow is new and doesn’t have a paid signing certificate, so Windows says it doesn’t recognize it. Press <b>More info</b>, then <b>Run anyway</b>. If your PC has Smart App Control turned on, Windows blocks unsigned apps completely and Vow won’t install.</p>
     </details>
     <details>
       <summary>What can Vow see, and where does it go?<svg class="ic"><use href="#i-plus"/></svg></summary>
@@ -223,11 +225,15 @@
     </details>
     <details>
       <summary>What if something goes wrong while my screens are covered?<svg class="ic"><use href="#i-plus"/></svg></summary>
-      <p>Press <b>Ctrl + Shift + Esc</b>. Task Manager is never blocked unless you take it off that list, and Vow steps aside while it’s in front. The emergency exit works at any time too.</p>
+      <p>Press <b>Ctrl + Shift + Esc</b>. Vow steps aside while Task Manager is in front, unless you’ve removed it from the <b>Never blocked</b> list in Settings. While a vow is running, you can also press <b>Open Vow</b> and use the emergency exit in Settings.</p>
     </details>
     <details>
       <summary>Which browsers does it work with?<svg class="ic"><use href="#i-plus"/></svg></summary>
       <p>Chrome, Edge, Brave and Firefox. There’s no extension to install.</p>
+    </details>
+    <details>
+      <summary>Does it start with my PC?<svg class="ic"><use href="#i-plus"/></svg></summary>
+      <p>Yes, quietly in the background, so a restart can’t get you out of a vow. You can turn that off in Settings.</p>
     </details>
     <details>
       <summary>Is there a Mac or phone version?<svg class="ic"><use href="#i-plus"/></svg></summary>
@@ -235,7 +241,7 @@
     </details>
     <details>
       <summary>How do I update it or remove it?<svg class="ic"><use href="#i-plus"/></svg></summary>
-      <p>To update, download the new version here and open it. Your plans and history stay. To remove it, go to Windows Settings, then Apps, and uninstall Vow like any other app.</p>
+      <p>To update, download the new version here and open it. Your plans and history stay. To remove it, go to Windows Settings, then Apps, and uninstall Vow like any other app. That leaves your plans and history on the PC, in <b>%APPDATA%\Vow</b>. Delete that folder too if you want them gone.</p>
     </details>
   </div>
 </section>
@@ -250,8 +256,8 @@
   </div>
   <ol class="steps">
     <li><b>Open the file.</b> It’s called Vow-Setup-0.1.0.exe, in your Downloads.</li>
-    <li><b>Get past the warning.</b> If Windows says it protected your PC, press More info, then Run anyway.</li>
-    <li><b>Start small.</b> Vow opens by itself. Plan one task and one break, and see how it feels.</li>
+    <li><b>Get past the warning.</b> If your browser asks, choose Keep. If Windows says it protected your PC, press More info, then Run anyway.</li>
+    <li><b>Start small.</b> Vow opens by itself. Plan two short tasks with a break between them, and see how it feels.</li>
   </ol>
   <details class="sum">
     <summary>Check the file is the real one<svg class="ic"><use href="#i-plus"/></svg></summary>
@@ -272,7 +278,7 @@
     <a href="#focus" aria-label="9:20 AM, one task"></a>
     <a href="#drift" aria-label="9:38 AM, you drift"></a>
     <a href="#break" aria-label="10:20 AM, break"></a>
-    <a href="#review" aria-label="3:00 PM, look back"></a>
+    <a href="#review" aria-label="11:25 AM, look back"></a>
   </div>
   <a class="btn ink small" href="#download">Download</a>
 </nav>

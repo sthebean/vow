@@ -37,7 +37,11 @@ $('tryIt').addEventListener('click', () => {
 $('tkLeave').addEventListener('click', () => takeover.close());
 $('tkForm').addEventListener('submit', (e) => {
   e.preventDefault();
-  if (!$('tkWhy').value.trim()) return $('tkWhy').focus();
+  if (!$('tkWhy').value.trim()) {
+    reply.textContent = 'Type a reason first, or close the tab.';
+    reply.hidden = false;
+    return $('tkWhy').focus();
+  }
   $('tkForm').hidden = true;
   reply.textContent = 'On your PC, the judge would now decide if that holds up. This is only a web page, so close the tab and carry on.';
   reply.hidden = false;
@@ -78,13 +82,18 @@ place();
 
 /* ---------- on a phone or a Mac: take the link to your PC ---------- */
 const platform = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '';
-if (!/^win/i.test(platform)) $('elsewhere').hidden = false;
-$('copyLink').addEventListener('click', async (e) => {
-  const b = e.currentTarget;
+if (!/^win/i.test(platform)) {
+  $('elsewhere').hidden = false;
+  $('heroGet').href = '#download'; // the note is down there; no point fetching an .exe here
+}
+$('copyLink').addEventListener('click', async () => {
+  const link = location.href.split('#')[0];
+  const note = $('elsewhere');
+  note.setAttribute('role', 'status');
   try {
-    await navigator.clipboard.writeText(location.href.split('#')[0]);
-    b.textContent = 'Link copied';
+    await navigator.clipboard.writeText(link);
+    note.textContent = 'Link copied. Open it on a Windows PC.';
   } catch (_) {
-    b.textContent = location.href.split('#')[0];
+    note.textContent = 'On a Windows PC, go to ' + link;
   }
 });
