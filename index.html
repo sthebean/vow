@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vow: the focus app you can’t ignore</title>
+<meta name="description" content="Plan your day and lock it in. When you drift, Vow covers every monitor until you go back to work or explain yourself. Free for Windows.">
+<meta name="theme-color" content="#d8d2f6">
+<meta property="og:title" content="Vow: the focus app you can’t ignore">
+<meta property="og:description" content="Plan your day and lock it in. When you drift, Vow covers every monitor until you go back to work or explain yourself.">
+<meta property="og:url" content="https://sthebean.github.io/vow/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://sthebean.github.io/vow/img/share.png">
+<link rel="icon" href="img/mark.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/adventor-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+
+<svg class="sprite" aria-hidden="true">
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+</svg>
+
+<header class="slab hero" id="top">
+  <nav class="bar" aria-label="Main">
+    <a class="brand" href="#top"><img src="img/mark.svg" alt="" width="36" height="36">Vow</a>
+    <ul>
+      <li><a href="#plan">A day with Vow</a></li>
+      <li><a href="#drift">What gets blocked</a></li>
+      <li><a href="#questions">Questions</a></li>
+    </ul>
+    <a class="btn small" href="#download">Download</a>
+  </nav>
+
+  <div class="hero-text">
+    <h1>The focus app you can’t ignore.</h1>
+    <div class="hero-side">
+      <p>Plan your day and lock it in. When you drift, Vow covers every monitor until you go back to work or explain yourself.</p>
+      <a class="btn ink" href="https://github.com/sthebean/vow/releases/download/v0.1.0/Vow-Setup-0.1.0.exe" data-dl><svg class="ic"><use href="#i-down"/></svg>Download for Windows</a>
+      <p class="fine">Free early version, 133 MB. Windows 10 or 11.</p>
+    </div>
+  </div>
+
+  <div class="desk" id="desk" data-state="blocked">
+    <div class="monitor" role="group" aria-label="Demo: the monitor with YouTube open on it">
+      <div class="screen">
+        <div class="win video">
+          <div class="win-bar"><i></i><i></i><i></i><span>youtube.com</span></div>
+          <div class="player"><svg class="ic"><use href="#i-play"/></svg></div>
+          <p>I tried every gas station snack so you don’t have to</p>
+        </div>
+        <div class="win notes">
+          <div class="win-bar"><i></i><i></i><i></i><span>jstor.org</span></div>
+          <h3>The Berlin airlift, 1948 to 1949</h3>
+          <p>For almost a year, everything West Berlin needed came in by plane: coal, flour, even sweets for the children.</p>
+          <p>The blockade was meant to push the Western powers out. It did the opposite.</p>
+          <button class="btn small ink" id="reopen" type="button">Open YouTube again</button>
+        </div>
+        <div class="cover">
+          <div class="ask">
+            <h2>Why are you on YouTube?</h2>
+            <p>You vowed to be working on <b>Essay: part 2</b> right now.</p>
+            <p class="left">42 min left in this task.</p>
+            <button class="btn ink" id="closeTab" type="button"><svg class="ic"><use href="#i-x"/></svg>Close this tab</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="monitor" role="group" aria-label="Demo: the second monitor, with the essay on it">
+      <div class="screen">
+        <div class="win doc">
+          <div class="win-bar"><i></i><i></i><i></i><span>Essay: part 2</span></div>
+          <h3>How the airlift changed the Cold War</h3>
+          <p>In June 1948 every road and railway into West Berlin was closed. Two million people had about a month of food left.</p>
+          <p>The answer was to fly it in. At the busiest point a plane landed every minute, day and night, through the winter.</p>
+          <p class="typing">What mattered most was not the coal itself, but</p>
+        </div>
+        <div class="cover">
+          <div class="ask other">
+            <span class="arrow"><svg class="ic"><use href="#i-arrow"/></svg></span>
+            <h2>Look at your other screen</h2>
+            <p>This one unlocks when you answer it.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="sr" id="deskSay" role="status"></p>
+</header>
+
+<main id="main">
+
+<section class="slab plan" id="plan" data-block="Plan the day" data-time="8:00 AM" aria-labelledby="h-plan">
+  <div class="block">
+    <p class="when"><b>8:00 AM</b>to 8:10 AM</p>
+    <h2 id="h-plan">Decide the day while your head is clear.</h2>
+    <div class="say">
+      <p>Add your tasks and breaks, with minutes for each. Give every task the apps and sites it needs. Then press <b>Make the vow</b>.</p>
+      <p>From there, the plan is the boss. The you of three in the afternoon can’t rewrite it.</p>
+    </div>
+  </div>
+  <figure class="shot wide">
+    <picture><source media="(max-width: 720px)" srcset="img/planner-phone.webp" width="1060" height="780">
+    <img src="img/planner.webp" srcset="img/planner-sm.webp 1180w, img/planner.webp 2360w" sizes="(max-width: 900px) 160vw, 1180px" width="2360" height="1720" alt="Vow’s planner with a sample day: Study for Physics for 60 minutes, then a break, with the total time and the focus to break ratio along the bottom."></picture>
+  </figure>
+</section>
+
+<section class="slab focus" id="focus" data-block="Essay: part 2" data-time="9:20 AM" aria-labelledby="h-focus">
+  <div class="block">
+    <p class="when"><b>9:20 AM</b>to 10:20 AM</p>
+    <h2 id="h-focus">One task. One clock.</h2>
+    <div class="say">
+      <p>Only what belongs to the task in hand stays open. The clock counts time you really worked, so it pauses when you walk away and asks when you’re back.</p>
+      <p>On paper today? Flip a switch and it keeps counting while you read.</p>
+      <p>Finish early and you write one line about what you got done. Didn’t manage it? Press <b>I failed</b>, say what got in the way, and Vow reminds you next time.</p>
+    </div>
+  </div>
+  <figure class="shot run">
+    <img src="img/running.webp" srcset="img/running-sm.webp 1180w, img/running.webp 2360w" sizes="(max-width: 900px) 190vw, 1240px" width="2360" height="1600" loading="lazy" alt="Vow while a task is running: Essay: part 2 with 42 minutes left, the apps and sites open for it, and the rest of the day down the side.">
+  </figure>
+</section>
+
+<section class="slab drift" id="drift" data-block="You drift" data-time="9:38 AM" aria-labelledby="h-drift">
+  <div class="block">
+    <p class="when"><b>9:38 AM</b>You open YouTube</p>
+    <h2 id="h-drift">It can’t be ignored, only answered.</h2>
+    <div class="say">
+      <p>There’s no little notice to swipe away. Every screen is covered, and one of them asks why. Close the tab, or explain how it helps.</p>
+      <button class="btn ink" id="tryIt" type="button">Try it on this page</button>
+    </div>
+  </div>
+
+  <div class="judge">
+    <div class="judge-text">
+      <h3>A small AI on your PC decides what fits</h3>
+      <p>It reads the name of the page or app and compares it with your task by meaning. Nothing you open is sent anywhere.</p>
+      <p>It does get some wrong. You have three tries to explain, and once it accepts a reason it remembers it.</p>
+    </div>
+    <table>
+      <thead><tr><th scope="col">You’re working on</th><th scope="col">You open</th><th scope="col">Vow</th></tr></thead>
+      <tbody>
+        <tr><td>History essay</td><td>Purdue OWL</td><td><span class="tag open"><svg class="ic"><use href="#i-check"/></svg>Stays open</span></td></tr>
+        <tr><td>Comp sci algorithm</td><td>GitHub</td><td><span class="tag open"><svg class="ic"><use href="#i-check"/></svg>Stays open</span></td></tr>
+        <tr><td>Study for Physics</td><td>GitHub</td><td><span class="tag">Asks why</span></td></tr>
+        <tr><td>Any task</td><td>Google Docs, a calculator, ChatGPT</td><td><span class="tag open"><svg class="ic"><use href="#i-check"/></svg>Stays open</span></td></tr>
+        <tr><td>Any task</td><td>YouTube, TikTok, Discord, games</td><td><span class="tag">Always asks why</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="slab rest" id="break" data-block="Break" data-time="10:20 AM" aria-labelledby="h-break">
+  <div class="block">
+    <p class="when"><b>10:20 AM</b>to 10:40 AM</p>
+    <h2 id="h-break">Break. Everything’s open.</h2>
+    <div class="say">
+      <p>Watch the video. Play the round. When the time’s up, your screens say so, and the next task waits until you start it.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slab review" id="review" data-block="Look back" data-time="3:00 PM" aria-labelledby="h-review">
+  <div class="block">
+    <p class="when"><b>3:00 PM</b>Plan done</p>
+    <h2 id="h-review">See where the hours really went.</h2>
+    <div class="say">
+      <p>Put tasks under a project, like an essay or a final, and Vow keeps its record: time focused each day, how often you were blocked, and whether your estimates hold up.</p>
+      <p>Give it a due date and it tells you how much you need to do each day to make it.</p>
+    </div>
+  </div>
+  <figure class="shot wide">
+    <picture><source media="(max-width: 720px)" srcset="img/project-phone.webp" width="1180" height="730">
+    <img src="img/project.webp" srcset="img/project-sm.webp 1180w, img/project.webp 2360w" sizes="(max-width: 900px) 160vw, 1180px" width="2360" height="1720" loading="lazy" alt="A sample project in Vow, History essay: 9 hours 34 minutes focused of 14 planned, its record, and a bar for each of the last 14 days."></picture>
+  </figure>
+</section>
+
+<section class="rules" id="rules" aria-labelledby="h-rules">
+  <h2 id="h-rules">Once the vow is made</h2>
+  <div class="rule-cols">
+    <div>
+      <h3>You can</h3>
+      <ul class="can">
+        <li><svg class="ic"><use href="#i-check"/></svg>Add time to a task</li>
+        <li><svg class="ic"><use href="#i-check"/></svg>Change the order of what’s next</li>
+        <li><svg class="ic"><use href="#i-check"/></svg>Add more to the end of the day</li>
+        <li><svg class="ic"><use href="#i-check"/></svg>Take out a break</li>
+        <li><svg class="ic"><use href="#i-check"/></svg>Finish early, if you say what you did</li>
+      </ul>
+    </div>
+    <div>
+      <h3>You can’t</h3>
+      <ul class="cant">
+        <li><svg class="ic"><use href="#i-x"/></svg>Remove a task or shorten it</li>
+        <li><svg class="ic"><use href="#i-x"/></svg>Make a break longer</li>
+        <li><svg class="ic"><use href="#i-x"/></svg>Add apps and sites to a task’s list</li>
+        <li><svg class="ic"><use href="#i-x"/></svg>Quit Vow. It starts itself again</li>
+      </ul>
+    </div>
+    <div class="exit">
+      <h3>The emergency exit</h3>
+      <p>Real life happens. Type a short passage exactly, wait two minutes, and everything unlocks. The day goes into your history as <b>broken</b>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="questions" aria-labelledby="h-faq">
+  <h2 id="h-faq">Questions</h2>
+  <div class="qs">
+    <details>
+      <summary>Windows warned me about the file. Is that normal?<svg class="ic"><use href="#i-plus"/></svg></summary>
+      <p>Yes. Vow is new and doesn’t have a paid signing certificate, so Windows says it doesn’t recognise it. Press <b>More info</b>, then <b>Run anyway</b>. If your PC has Smart App Control turned on, Windows blocks unsigned apps completely and Vow won’t install.</p>
+    </details>
+    <details>
+      <summary>What can Vow see, and where does it go?<svg class="ic"><use href="#i-plus"/></svg></summary>
+      <p>It looks at the names of the apps and windows on your screens, and the address in your browser, to tell whether they fit your task. All of that stays on your PC, with your plans and history. There’s no account to make.</p>
+    </details>
+    <details>
+      <summary>What if something goes wrong while my screens are covered?<svg class="ic"><use href="#i-plus"/></svg></summary>
+      <p>Press <b>Ctrl + Shift + Esc</b>. Task Manager is never blocked unless you take it off that list, and Vow steps aside while it’s in front. The emergency exit works at any time too.</p>
+    </details>
+    <details>
+      <summary>Which browsers does it work with?<svg class="ic"><use href="#i-plus"/></svg></summary>
+      <p>Chrome, Edge, Brave and Firefox. There’s no extension to install.</p>
+    </details>
+    <details>
+      <summary>Is there a Mac or phone version?<svg class="ic"><use href="#i-plus"/></svg></summary>
+      <p>Not yet. Vow only runs on Windows for now.</p>
+    </details>
+    <details>
+      <summary>How do I update it or remove it?<svg class="ic"><use href="#i-plus"/></svg></summary>
+      <p>To update, download the new version here and open it. Your plans and history stay. To remove it, go to Windows Settings, then Apps, and uninstall Vow like any other app.</p>
+    </details>
+  </div>
+</section>
+
+<section class="slab get" id="download" aria-labelledby="h-get">
+  <div class="get-main">
+    <img src="img/mark.svg" alt="" width="112" height="112">
+    <h2 id="h-get">Make your first vow.</h2>
+    <a class="btn big" href="https://github.com/sthebean/vow/releases/download/v0.1.0/Vow-Setup-0.1.0.exe" data-dl><svg class="ic"><use href="#i-down"/></svg>Download for Windows</a>
+    <p class="fine">Version 0.1.0, 133 MB. Free. Windows 10 or 11, 64-bit.</p>
+    <p class="fine elsewhere" id="elsewhere" hidden>You’re not on a Windows PC right now. <button type="button" class="text" id="copyLink">Copy this page’s link</button> and open it there.</p>
+  </div>
+  <ol class="steps">
+    <li><b>Open the file.</b> It’s called Vow-Setup-0.1.0.exe, in your Downloads.</li>
+    <li><b>Get past the warning.</b> If Windows says it protected your PC, press More info, then Run anyway.</li>
+    <li><b>Start small.</b> Vow opens by itself. Plan one task and one break, and see how it feels.</li>
+  </ol>
+  <details class="sum">
+    <summary>Check the file is the real one<svg class="ic"><use href="#i-plus"/></svg></summary>
+    <p>Its SHA-256 fingerprint is <code>b54a072c7fec4590421abb5832513511ed533e4cad32a5e6abaa981a5d488c66</code></p>
+  </details>
+</section>
+</main>
+
+<footer>
+  <a class="brand" href="#top"><img src="img/mark.svg" alt="" width="28" height="28">Vow</a>
+  <p>The screens on this page show a sample day.</p>
+</footer>
+
+<nav class="pill" id="pill" aria-label="Where you are in the day" hidden>
+  <p class="now"><b id="nowTime">8:00 AM</b> <span id="nowName">Plan the day</span></p>
+  <div class="track">
+    <a href="#plan" aria-label="8:00 AM, plan the day"></a>
+    <a href="#focus" aria-label="9:20 AM, one task"></a>
+    <a href="#drift" aria-label="9:38 AM, you drift"></a>
+    <a href="#break" aria-label="10:20 AM, break"></a>
+    <a href="#review" aria-label="3:00 PM, look back"></a>
+  </div>
+  <a class="btn ink small" href="#download">Download</a>
+</nav>
+
+<dialog class="takeover" id="takeover" aria-labelledby="tk-h">
+  <div class="brand"><img src="img/mark.svg" alt="" width="32" height="32">Vow</div>
+  <div class="panel">
+    <h2 id="tk-h">Why are you on YouTube?</h2>
+    <p class="vowline">You vowed to be working on <b>reading this page</b> right now.</p>
+    <button class="btn ink" id="tkLeave" type="button"><svg class="ic"><use href="#i-x"/></svg>Close this tab</button>
+    <form id="tkForm">
+      <label for="tkWhy">It’s part of the task</label>
+      <p id="tkHint">How does YouTube help with “reading this page”? Be specific.</p>
+      <textarea id="tkWhy" maxlength="400" aria-describedby="tkHint" placeholder="e.g. I need the worked example for question 6 from this video"></textarea>
+      <button class="btn" type="submit">Send reason</button>
+    </form>
+    <p class="reply" id="tkReply" role="status" hidden></p>
+    <p class="demo">This is a demo, so Esc works here. In Vow it doesn’t.</p>
+  </div>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>
