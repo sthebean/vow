@@ -81,6 +81,7 @@ main { margin-top: 12px; }
 .rest { background: var(--mint); }
 .review { background: var(--lilac); }
 .show { background: var(--butter); }
+.ahead { background: var(--sky); }
 
 /* like a block in the planner: its time on the left, then what it is */
 .block { display: grid; grid-template-columns: var(--rail) minmax(0, 1fr); column-gap: var(--gap); row-gap: clamp(24px, 3vw, 40px); padding: clamp(48px, 7vw, 104px) var(--gut); }
@@ -92,12 +93,12 @@ main { margin-top: 12px; }
 .drift h2 { max-width: 18ch; }
 @media (min-width: 1081px) {
   /* the words sit beside the heading, on its last line */
-  .plan .block, .review .block, .rest .block, .show .block { grid-template-columns: var(--rail) minmax(0, 1.25fr) minmax(0, 1fr); align-items: end; }
-  .plan .when, .review .when, .rest .when, .show .when { align-self: start; }
-  .plan .say, .review .say, .rest .say, .show .say { grid-column: 3; padding-bottom: 0.5em; }
-  .plan .block, .review .block, .show .block { padding-bottom: clamp(44px, 5vw, 72px); }
-  .review .block, .show .block { align-items: start; }
-  .review .say, .show .say { padding: 0.7em 0 0; }
+  .plan .block, .review .block, .rest .block, .show .block, .ahead .block { grid-template-columns: var(--rail) minmax(0, 1.25fr) minmax(0, 1fr); align-items: end; }
+  .plan .when, .review .when, .rest .when, .show .when, .ahead .when { align-self: start; }
+  .plan .say, .review .say, .rest .say, .show .say, .ahead .say { grid-column: 3; padding-bottom: 0.5em; }
+  .plan .block, .review .block, .show .block, .ahead .block { padding-bottom: clamp(44px, 5vw, 72px); }
+  .review .block, .show .block, .ahead .block { align-items: start; }
+  .review .say, .show .say, .ahead .say { padding: 0.7em 0 0; }
 }
 
 .shot { margin: 0 auto; }
@@ -243,7 +244,7 @@ footer .brand { color: var(--ink); font-size: 1.3rem; }
 .track a::before { content: ''; height: 12px; border-radius: 999px; background: var(--c); transition: height 240ms var(--ease), box-shadow 240ms var(--ease); }
 .track a:hover::before { height: 18px; }
 .track a[aria-current]::before { height: 18px; box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--ink); }
-.track a:nth-child(1) { --c: var(--sky); } .track a:nth-child(2) { --c: var(--peach); } .track a:nth-child(3) { --c: var(--blush); } .track a:nth-child(4) { --c: var(--mint); } .track a:nth-child(5) { --c: var(--lilac); } .track a:nth-child(6) { --c: var(--butter); }
+.track a:nth-child(1) { --c: var(--sky); } .track a:nth-child(2) { --c: var(--peach); } .track a:nth-child(3) { --c: var(--blush); } .track a:nth-child(4) { --c: var(--mint); } .track a:nth-child(5) { --c: var(--lilac); } .track a:nth-child(6) { --c: var(--butter); } .track a:nth-child(7) { --c: var(--sky); }
 
 /* ---------- the block screen, on this page ---------- */
 .takeover { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; border: 0; padding: 88px 20px 40px; background: var(--bg); color: var(--ink); overflow-y: auto; overscroll-behavior: contain; }
